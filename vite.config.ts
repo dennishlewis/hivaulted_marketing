@@ -17,6 +17,11 @@ const localBindingConfig = {
   // Latest compatibility date supported by the pinned workerd runtime.
   compatibility_date: '2026-05-22',
   compatibility_flags: ['nodejs_compat'],
+  observability: {
+    enabled: true,
+    head_sampling_rate: 1,
+    logs: { enabled: true, invocation_logs: true },
+  },
   d1_databases: d1
     ? [
         {
