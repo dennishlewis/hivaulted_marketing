@@ -1,0 +1,29 @@
+# HiVaulted
+
+> HiVaulted creates, brands, schedules and publishes social media posts for busy small-business owners, with their approval. Send a photo or a few words and HiVaulted turns it into a finished, on-brand post for Instagram, Facebook and LinkedIn.
+
+HiVaulted is for small-business owners who need to stay visible on social media but don't have time to run it. Owners review and approve posts by text or email; the dashboard is there for the bigger picture. Winner of a 2026 AVA Digital Awards Gold.
+
+## What it does
+
+- Brand setup and voice: learns the business, tone, colors and content preferences.
+- Post ideas when the owner has none.
+- Image and caption creation: upload a photo, pick a stock image, or create an AI image.
+- Approvals by text or email, with plain-English edit requests.
+- Content scheduling and publishing on Instagram, Facebook and LinkedIn.
+
+## Pricing (Founder pricing, limited to the first 500 customers)
+
+- Monthly: $10 for a 10-day trial, then $29/month (regular $39/month).
+- Annual: $299/year (regular $399/year), starts immediately, no trial, includes priority onboarding support.
+
+## Pages
+
+- [Home](https://www.hivaulted.com/): product overview, sample post demo, pricing and FAQ.
+- [Start a trial or sign in](https://app.hivaulted.com/)
+- [Privacy policy](https://www.hivaulted.com/privacy-policy)
+- [Terms and conditions](https://www.hivaulted.com/terms-conditions)
+
+## Contact
+
+- hello@hivaulted.com

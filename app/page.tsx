@@ -20,10 +20,32 @@ const faqs = [
 
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) };
 
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': 'https://www.hivaulted.com/#organization', name: 'HiVaulted', url: 'https://www.hivaulted.com/', logo: 'https://www.hivaulted.com/hivaulted-logo.png', email: 'hello@hivaulted.com' },
+    { '@type': 'WebSite', '@id': 'https://www.hivaulted.com/#website', name: 'HiVaulted', url: 'https://www.hivaulted.com/', publisher: { '@id': 'https://www.hivaulted.com/#organization' } },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'HiVaulted',
+      url: 'https://app.hivaulted.com/',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      description: 'HiVaulted creates, brands, schedules and publishes social posts for small-business owners on Instagram, Facebook and LinkedIn, with owner approval by text or email.',
+      publisher: { '@id': 'https://www.hivaulted.com/#organization' },
+      offers: [
+        { '@type': 'Offer', name: 'Founder monthly', price: '29', priceCurrency: 'USD' },
+        { '@type': 'Offer', name: 'Founder annual', price: '299', priceCurrency: 'USD' },
+      ],
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }} />
       <header className="site-header">
         <a href="#top" aria-label="HiVaulted home" className="brand-link"><Image src="/hivaulted-logo.png" alt="HiVaulted" width={1000} height={271} priority /></a>
         <nav aria-label="Primary navigation"><a href="#product">The product</a><a href="#how-it-works">How it works</a><a href="#demo">Try it</a><a href="#pricing">Pricing</a></nav>
