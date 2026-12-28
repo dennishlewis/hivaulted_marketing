@@ -11,7 +11,7 @@ const transformations = [
 const faqs = [
   ['Do I need to know anything about social media?', 'Not at all. HiVaulted is built for business owners who would rather focus on their actual work. Send a photo or a few words and we handle the post.'],
   ['Will the posts sound like me?', 'Yes. HiVaulted learns your tone, business, colors, and preferences so the finished content feels like your brand—not generic AI copy.'],
-  ['Do posts publish without my approval?', 'No. Nothing posts until you approve it. You approve each post, or request edits, before it goes live.'],
+  ['Do posts publish without my approval?', 'No. Nothing is published until you approve that post. You can also request edits first.'],
   ['Where can I publish?', 'HiVaulted is designed to help you stay active on Instagram, Facebook, and LinkedIn from one simple workflow.'],
   ['Do I have to learn another complicated tool?', 'No. You can send ideas and review posts through familiar channels like text and email. The dashboard is there when you want the bigger picture.'],
   ['What if I don’t have an image?', 'No problem. HiVaulted can help you come up with post ideas and create or source imagery so you can keep your social media moving even when you don’t have a fresh photo ready.'],
@@ -96,7 +96,7 @@ export default function Home() {
       </section>
 
       <section className="steps-section" id="how-it-works">
-        <div className="section-heading"><p className="eyebrow"><span /> From your day to their feed</p><h2>Give us the spark.<br/>We handle the posting.</h2><p>Bring a photo, choose an image, or start with nothing. HiVaulted helps turn it into a finished post.</p></div>
+        <div className="section-heading"><p className="eyebrow"><span /> From your day to their feed</p><h2>Give us the spark.<br/>We handle the work. You approve each post.</h2><p>Bring a photo, choose an image, or start with nothing. HiVaulted helps turn it into a finished post.</p></div>
         <div className="journey-grid">
           <article><div className="journey-image journey-choice-visual" aria-label="Choose from uploading your own photo, selecting a stock image, or generating an image with AI"><div><Image src="/product/step-1.webp" alt="" width={1200} height={676} /><span>↑</span><strong>Upload</strong></div><div><Image src="/product/northstar/04-media.webp" alt="" width={1440} height={900} /><span>▦</span><strong>Stock</strong></div><div><Image src="/product/step-3.webp" alt="" width={1200} height={676} /><span>✦</span><strong>Create AI</strong></div></div><span>01</span><h3>Choose your visual</h3><p>Upload your own photo, choose a stock image, or create an AI-generated image.</p></article>
           {[
@@ -132,7 +132,7 @@ export default function Home() {
             <div className="price-savings"><del>$39/month</del><span>Founder price saves $10/month</span></div>
             <div className="price-label"><span>$29</span><small>/ month</small></div>
             <p>Pay $10 for the trial. After 10 days, your plan automatically continues at the $29 monthly Founder rate.</p>
-            <ul><li>✓ Branded, ready-to-post content</li><li>✓ Caption and image creation</li><li>✓ Approval by text or email</li><li>✓ Scheduling for each post you approve</li></ul>
+            <ul><li>✓ Branded, ready-to-post content</li><li>✓ Caption and image creation</li><li>✓ Approval by text or email</li><li>✓ Publishing only the posts you approve</li></ul>
             <a href="https://app.hivaulted.com/">Start my 10-day trial — $10 <span>→</span></a>
           </article>
           <article className="price-card featured">
