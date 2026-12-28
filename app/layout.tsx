@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.hivaulted.com'),
   title: 'HiVaulted | Social media, handled for small business',
-  description: 'HiVaulted creates, brands, schedules, and publishes social posts for busy small-business owners—with your approval and without another complicated routine.',
+  description: 'HiVaulted creates, brands, and schedules social posts for busy small-business owners, and publishes only the posts you approve.',
   alternates: { canonical: '/' },
   icons: {
     icon: [{ url: '/hivaulted-icon.png', type: 'image/png', sizes: '256x256' }],
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Your business keeps showing up. You don’t have to.',
-    description: 'Send a photo or a few words. HiVaulted turns them into branded, scheduled social posts for your small business.',
+    description: 'Send a photo or a few words. HiVaulted turns them into branded social posts for your small business, and you approve each one before it goes out.',
     url: '/',
     siteName: 'HiVaulted',
     type: 'website',
