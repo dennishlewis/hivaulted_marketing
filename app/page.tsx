@@ -5,13 +5,13 @@ const transformations = [
   ['Stay visible through busy weeks', 'Your business keeps showing up, even when posting never makes today’s list.'],
   ['Look polished everywhere', 'Every post follows your voice, colors, and style—without you opening a design tool.'],
   ['Make more of what already happens', 'A delivery, a happy customer, or today’s special becomes useful marketing.'],
-  ['Keep the final say', 'Approve, request a change, or approve each post before it goes live.'],
+  ['Keep the final say', 'You approve each post, or request a change, before it goes live.'],
 ];
 
 const faqs = [
   ['Do I need to know anything about social media?', 'Not at all. HiVaulted is built for business owners who would rather focus on their actual work. Send a photo or a few words and we handle the post.'],
   ['Will the posts sound like me?', 'Yes. HiVaulted learns your tone, business, colors, and preferences so the finished content feels like your brand—not generic AI copy.'],
-  ['Do posts publish without my approval?', 'Approve every post or request edits before anything goes live.'],
+  ['Do posts publish without my approval?', 'No. Nothing is published until you approve that post. You can also request edits first.'],
   ['Where can I publish?', 'HiVaulted is designed to help you stay active on Instagram, Facebook, and LinkedIn from one simple workflow.'],
   ['Do I have to learn another complicated tool?', 'No. You can send ideas and review posts through familiar channels like text and email. The dashboard is there when you want the bigger picture.'],
   ['What if I don’t have an image?', 'No problem. HiVaulted can help you come up with post ideas and create or source imagery so you can keep your social media moving even when you don’t have a fresh photo ready.'],
@@ -31,7 +31,7 @@ const siteSchema = {
       url: 'https://app.hivaulted.com/',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
-      description: 'HiVaulted creates, brands, schedules and publishes social posts for small-business owners on Instagram, Facebook and LinkedIn, with owner approval by text or email.',
+      description: 'HiVaulted creates, brands and schedules social posts for small-business owners on Instagram, Facebook and LinkedIn, and publishes only the posts the owner approves, one by one, by text, email or dashboard.',
       publisher: { '@id': 'https://www.hivaulted.com/#organization' },
       offers: [
         { '@type': 'Offer', name: 'Founder monthly', price: '29', priceCurrency: 'USD' },
@@ -56,7 +56,7 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span /> Your behind-the-scenes social team</p>
           <h1>Your social media gets done.<br/><em>You get back to business.</em></h1>
-          <p className="hero-lede">Send a photo or a few words. HiVaulted turns them into branded, scheduled social posts—with your approval and without another complicated routine.</p>
+          <p className="hero-lede">Send a photo or a few words. HiVaulted turns them into branded social posts you approve one by one, without another complicated routine.</p>
           <div className="hero-actions"><a className="button" href="#demo">Make a sample post <span aria-hidden="true">→</span></a><a className="text-link" href="#product">See the product</a></div>
           <ul className="reassurance"><li><b>✓</b> Instagram, Facebook &amp; LinkedIn</li><li><b>✓</b> Built around your brand</li><li><b>✓</b> You approve the work</li></ul>
         </div>
@@ -96,13 +96,13 @@ export default function Home() {
       </section>
 
       <section className="steps-section" id="how-it-works">
-        <div className="section-heading"><p className="eyebrow"><span /> From your day to their feed</p><h2>Give us the spark.<br/>We handle the posting.</h2><p>Bring a photo, choose an image, or start with nothing. HiVaulted helps turn it into a finished post.</p></div>
+        <div className="section-heading"><p className="eyebrow"><span /> From your day to their feed</p><h2>Give us the spark.<br/>We handle the work. You approve each post.</h2><p>Bring a photo, choose an image, or start with nothing. HiVaulted helps turn it into a finished post.</p></div>
         <div className="journey-grid">
           <article><div className="journey-image journey-choice-visual" aria-label="Choose from uploading your own photo, selecting a stock image, or generating an image with AI"><div><Image src="/product/step-1.webp" alt="" width={1200} height={676} /><span>↑</span><strong>Upload</strong></div><div><Image src="/product/northstar/04-media.webp" alt="" width={1440} height={900} /><span>▦</span><strong>Stock</strong></div><div><Image src="/product/step-3.webp" alt="" width={1200} height={676} /><span>✦</span><strong>Create AI</strong></div></div><span>01</span><h3>Choose your visual</h3><p>Upload your own photo, choose a stock image, or create an AI-generated image.</p></article>
           {[
             ['/product/step-2.webp','02','HiVaulted creates the post','We create the caption and shape the content around your brand, voice, and preferences.'],
             ['/product/step-3.webp','03','Review and refine','Preview the finished post and make any edits you want.'],
-            ['/product/step-4.webp','04','Approve and move on','Give it a quick yes, request a change, and we’ll post it for you.'],
+            ['/product/step-4.webp','04','Approve and move on','Give each post a quick yes or request a change. Only the posts you approve go out.'],
           ].map(([src, number, title, copy]) => <article key={number}><div className="journey-image"><Image src={src} alt={`${title} in the HiVaulted workflow`} width={1200} height={676} /></div><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}
         </div>
         <div className="tiny-promise"><b>From your phone.</b><span>•</span>No design software.<span>•</span>No blank caption box.</div>
@@ -132,7 +132,7 @@ export default function Home() {
             <div className="price-savings"><del>$39/month</del><span>Founder price saves $10/month</span></div>
             <div className="price-label"><span>$29</span><small>/ month</small></div>
             <p>Pay $10 for the trial. After 10 days, your plan automatically continues at the $29 monthly Founder rate.</p>
-            <ul><li>✓ Branded, ready-to-post content</li><li>✓ Caption and image creation</li><li>✓ Approval by text or email</li><li>✓ Hands-free scheduling</li></ul>
+            <ul><li>✓ Branded, ready-to-post content</li><li>✓ Caption and image creation</li><li>✓ Approval by text or email</li><li>✓ Publishing only the posts you approve</li></ul>
             <a href="https://app.hivaulted.com/">Start my 10-day trial — $10 <span>→</span></a>
           </article>
           <article className="price-card featured">
