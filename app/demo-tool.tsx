@@ -1,17 +1,19 @@
 'use client';
 
-import { ChangeEvent, FormEvent, useMemo, useState } from 'react';
+import { ChangeEvent, FormEvent, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { GENERIC_IMAGES, INDUSTRIES, isUsableImageUrl, type DemoImage } from './demo-images';
+import { GENERIC_IMAGES, INDUSTRIES, INDUSTRY_IMAGES, isUsableImageUrl, type DemoImage } from './demo-images';
 
 type GeneratedPost = { Caption: string; Keywords: string };
 
 const TONES = ['Signature', 'Friendly', 'Storytelling', 'Professional', 'Driven'];
 
-const STARTER_IMAGES: DemoImage[] = GENERIC_IMAGES;
+const STARTER_INDUSTRY = 'Food & Beverage';
+const STARTER_IMAGES: DemoImage[] = INDUSTRY_IMAGES[STARTER_INDUSTRY] ?? GENERIC_IMAGES;
 
 export default function DemoTool() {
-  const [industry, setIndustry] = useState('Food & Beverage');
+  const [industry, setIndustry] = useState(STARTER_INDUSTRY);
+  const latestIndustry = useRef(STARTER_INDUSTRY);
   const [tone, setTone] = useState('Friendly');
   const [message, setMessage] = useState('Fresh cinnamon rolls available Saturday morning');
   const [images, setImages] = useState(STARTER_IMAGES);
@@ -29,6 +31,7 @@ export default function DemoTool() {
 
   async function changeIndustry(next: string) {
     setIndustry(next);
+    latestIndustry.current = next;
     setIsLoadingImages(true);
     setError('');
     try {
@@ -36,8 +39,11 @@ export default function DemoTool() {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ industry: next }),
       });
       if (!response.ok) throw new Error('We could not refresh the photos just now.');
-      const data = await response.json() as { images?: DemoImage[] };
-      const usable = data.images?.filter((image) => isUsableImageUrl(image.thumbUrl) && isUsableImageUrl(image.regularUrl)) ?? [];
+      const data = await response.json() as { images?: unknown };
+      // A slower reply for an industry the visitor already left is ignored.
+      if (latestIndustry.current !== next) return;
+      const usable = (Array.isArray(data.images) ? data.images as DemoImage[] : [])
+        .filter((image) => isUsableImageUrl(image?.thumbUrl) && isUsableImageUrl(image?.regularUrl));
       if (usable.length) {
         const nextImages = usable.slice(0, 4);
         setImages(nextImages);
@@ -45,14 +51,15 @@ export default function DemoTool() {
         setPreviewUrl(nextImages[0].thumbUrl);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Please try again.');
-    } finally { setIsLoadingImages(false); }
+      if (latestIndustry.current === next) setError(err instanceof Error ? err.message : 'Please try again.');
+    } finally { if (latestIndustry.current === next) setIsLoadingImages(false); }
   }
 
   async function uploadImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
     const localPreview = URL.createObjectURL(file);
+    const previous = { imageUrl, previewUrl };
     setPreviewUrl(localPreview);
     setIsUploading(true);
     setError('');
@@ -64,7 +71,11 @@ export default function DemoTool() {
       const data = await response.json() as { fileUrl: string };
       setImageUrl(data.fileUrl);
     } catch (err) {
-      setImageUrl(localPreview);
+      // Keep the photo that was selected before; the browser-only preview URL
+      // can't be used to make the post.
+      setImageUrl(previous.imageUrl);
+      setPreviewUrl(previous.previewUrl);
+      URL.revokeObjectURL(localPreview);
       setError(err instanceof Error ? err.message : 'Please try again.');
     } finally { setIsUploading(false); }
   }

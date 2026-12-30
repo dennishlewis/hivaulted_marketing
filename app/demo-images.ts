@@ -158,16 +158,24 @@ export const INDUSTRY_IMAGES: Record<string, DemoImage[]> = {
 export function isUsableImageUrl(value: unknown): value is string {
   if (typeof value !== 'string' || !value.trim()) return false;
   try {
-    const url = new URL(value);
-    return url.protocol === 'https:' || url.protocol === 'http:';
+    return new URL(value).protocol === 'https:';
   } catch {
     return false;
   }
 }
 
+export function isKnownIndustry(value: string): boolean {
+  return INDUSTRIES.includes(value);
+}
+
+function curatedFor(industry: string): DemoImage[] {
+  return Object.hasOwn(INDUSTRY_IMAGES, industry) ? INDUSTRY_IMAGES[industry] : [];
+}
+
 // Keep the usable photos from the search, in order and without repeats, then
 // fill the remaining slots with this industry's photos, then generic ones.
-export function pickDemoImages(industry: string, candidates: unknown): DemoImage[] {
+// `fromSearch` counts the photos that came from the search.
+export function selectDemoImages(industry: string, candidates: unknown): { images: DemoImage[]; fromSearch: number } {
   const picked: DemoImage[] = [];
   const seen = new Set<string>();
   const add = (image: DemoImage) => {
@@ -184,7 +192,12 @@ export function pickDemoImages(industry: string, candidates: unknown): DemoImage
       add({ thumbUrl, regularUrl, alt: typeof alt === 'string' && alt.trim() ? alt.trim().slice(0, 200) : undefined });
     }
   }
-  for (const image of INDUSTRY_IMAGES[industry] ?? []) add(image);
+  const fromSearch = picked.length;
+  for (const image of curatedFor(industry)) add(image);
   for (const image of GENERIC_IMAGES) add(image);
-  return picked;
+  return { images: picked, fromSearch };
+}
+
+export function pickDemoImages(industry: string, candidates: unknown): DemoImage[] {
+  return selectDemoImages(industry, candidates).images;
 }

@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  DEMO_IMAGE_COUNT, GENERIC_IMAGES, INDUSTRIES, INDUSTRY_IMAGES, isUsableImageUrl, pickDemoImages,
+  DEMO_IMAGE_COUNT, GENERIC_IMAGES, INDUSTRIES, INDUSTRY_IMAGES,
+  isKnownIndustry, isUsableImageUrl, pickDemoImages, selectDemoImages,
 } from '../app/demo-images.ts';
 
 const empty = { thumbUrl: '', regularUrl: '', alt: '' };
@@ -58,9 +59,23 @@ test('a missing or non-array response, or an unknown industry, still gives four 
   assert.deepEqual(pickDemoImages('Something new', { images: 'nope' }), GENERIC_IMAGES);
 });
 
-test('isUsableImageUrl accepts web URLs only', () => {
+test('isUsableImageUrl accepts https URLs only', () => {
   assert.equal(isUsableImageUrl('https://images.unsplash.com/photo-1?w=1'), true);
-  for (const bad of ['', '   ', 'blob:https://www.hivaulted.com/1', 'data:image/png;base64,AA', 'not a url', null, 7]) {
+  for (const bad of ['', '   ', 'http://images.unsplash.com/photo-1', 'blob:https://www.hivaulted.com/1', 'data:image/png;base64,AA', 'not a url', null, 7]) {
     assert.equal(isUsableImageUrl(bad), false, String(bad));
   }
+});
+
+test('selectDemoImages counts how many photos came from the search', () => {
+  assert.equal(selectDemoImages('Legal & Consulting Services', [search(1), search(2), empty, empty]).fromSearch, 2);
+  assert.equal(selectDemoImages('Real Estate Services', [empty, empty, empty, empty]).fromSearch, 0);
+  assert.equal(selectDemoImages('Education', [search(1), search(2), search(3), search(4)]).fromSearch, 4);
+});
+
+test('object built-in names are not industries and do not crash the picker', () => {
+  for (const name of ['constructor', 'toString', 'hasOwnProperty', '__proto__']) {
+    assert.equal(isKnownIndustry(name), false, name);
+    assert.deepEqual(pickDemoImages(name, []), GENERIC_IMAGES, name);
+  }
+  for (const industry of INDUSTRIES) assert.equal(isKnownIndustry(industry), true, industry);
 });
