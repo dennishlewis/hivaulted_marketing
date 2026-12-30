@@ -1,6 +1,9 @@
 import Image from 'next/image';
 import DemoTool from './demo-tool';
 
+// New visitors start on the app's account form; the app root is the sign-in page.
+const SIGNUP_URL = 'https://app.hivaulted.com/business';
+
 const transformations = [
   ['Stay visible through busy weeks', 'Your business keeps showing up, even when posting never makes today’s list.'],
   ['Look polished everywhere', 'Every post follows your voice, colors, and style—without you opening a design tool.'],
@@ -49,7 +52,7 @@ export default function Home() {
       <header className="site-header">
         <a href="#top" aria-label="HiVaulted home" className="brand-link"><Image src="/hivaulted-logo.png" alt="HiVaulted" width={1000} height={271} priority /></a>
         <nav aria-label="Primary navigation"><a href="#product">The product</a><a href="#how-it-works">How it works</a><a href="#demo">Try it</a><a href="#pricing">Pricing</a></nav>
-        <a className="button button-small" href="https://app.hivaulted.com/">Get started</a>
+        <a className="button button-small" href={SIGNUP_URL}>Get started</a>
       </header>
 
       <section className="hero" id="top">
@@ -133,7 +136,7 @@ export default function Home() {
             <div className="price-label"><span>$29</span><small>/ month</small></div>
             <p>Pay $10 for the trial. After 10 days, your plan automatically continues at the $29 monthly Founder rate.</p>
             <ul><li>✓ Branded, ready-to-post content</li><li>✓ Caption and image creation</li><li>✓ Approval by text or email</li><li>✓ Publishing only the posts you approve</li></ul>
-            <a href="https://app.hivaulted.com/">Start my 10-day trial — $10 <span>→</span></a>
+            <a href={SIGNUP_URL}>Start my 10-day trial — $10 <span>→</span></a>
           </article>
           <article className="price-card featured">
             <div className="popular-tag">Best Founder value</div>
@@ -144,7 +147,7 @@ export default function Home() {
             <div className="price-label"><span>$299</span><small>/ year</small></div>
             <p>Choose annual and your Founder plan begins right away at $299 for the year. The annual plan does not include a trial.</p>
             <ul><li>✓ Everything in monthly</li><li>✓ $49 less than paying monthly</li><li>✓ Priority onboarding support</li><li>✓ One less monthly decision</li></ul>
-            <a href="https://app.hivaulted.com/">Choose annual — $299/year <span>→</span></a>
+            <a href={SIGNUP_URL}>Choose annual — $299/year <span>→</span></a>
           </article>
         </div>
         <p className="pricing-note"><strong>Founder pricing is limited to the first 500 customers.</strong><span>The $10, 10-day trial applies only to monthly. Annual begins immediately at $299/year with no trial period.</span></p>
@@ -152,7 +155,7 @@ export default function Home() {
 
       <section className="faq-section"><div><p className="eyebrow"><span /> Good questions</p><h2>The things you’re probably wondering.</h2><p>Still curious? Write to <a href="mailto:hello@hivaulted.com">hello@hivaulted.com</a>. A real person will get back to you.</p></div><div className="faq-list">{faqs.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}<span>＋</span></summary><p>{answer}</p></details>)}</div></section>
 
-      <section className="final-cta"><div><p className="eyebrow light"><span /> Your business has enough to do</p><h2>Be worth remembering.<br/><em>Without remembering to post.</em></h2><p>Give HiVaulted a moment from your day. Get a polished, consistent social presence back.</p><div><a className="button button-green" href="https://app.hivaulted.com/">Take social off my plate <span>→</span></a><a href="#demo">Or make a sample post</a></div></div><div className="cta-stamp">POST<br/><span>SMARTER</span><small>RISE HIGHER</small></div></section>
+      <section className="final-cta"><div><p className="eyebrow light"><span /> Your business has enough to do</p><h2>Be worth remembering.<br/><em>Without remembering to post.</em></h2><p>Give HiVaulted a moment from your day. Get a polished, consistent social presence back.</p><div><a className="button button-green" href={SIGNUP_URL}>Take social off my plate <span>→</span></a><a href="#demo">Or make a sample post</a></div></div><div className="cta-stamp">POST<br/><span>SMARTER</span><small>RISE HIGHER</small></div></section>
 
       <footer><div className="footer-brand-row"><div><a href="#top" className="footer-logo"><Image src="/hivaulted-logo.png" alt="HiVaulted" width={1000} height={271} /></a><p>Social media support for people who would rather be doing their actual work.</p></div><div className="footer-recognition"><span>2026 Gold Winner</span><div><Image src="/ava-gold-winner.webp" alt="2026 AVA Digital Awards Gold Winner" width={600} height={577} /></div></div></div><nav><a href="#product">The product</a><a href="#how-it-works">How it works</a><a href="#demo">Demo</a><a href="#pricing">Pricing</a><a href="mailto:hello@hivaulted.com">Contact</a><a href="/privacy-policy">Privacy</a><a href="/terms-conditions">Terms</a></nav><div className="footer-bottom"><span>© 2026 HiVaulted™. All rights reserved.</span><span>Customized by you. Powered by thoughtful AI.</span></div></footer>
     </main>
