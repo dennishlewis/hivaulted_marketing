@@ -2,27 +2,13 @@
 
 import { ChangeEvent, FormEvent, useMemo, useState } from 'react';
 import Image from 'next/image';
+import { GENERIC_IMAGES, INDUSTRIES, isUsableImageUrl, type DemoImage } from './demo-images';
 
-type DemoImage = { thumbUrl: string; regularUrl: string; alt?: string };
 type GeneratedPost = { Caption: string; Keywords: string };
-
-const INDUSTRIES = [
-  'Other / Not Listed', 'Agriculture & Farming', 'Arts & Creative Services', 'Automotive',
-  'Beauty & Personal Care', 'Consumer Goods & Retail', 'Contracting & Home Improvement',
-  'E-commerce & Online Shops', 'Education', 'Events & Experiences', 'Financial Services',
-  'Fitness & Wellness', 'Food & Beverage', 'Healthcare & Pharmaceuticals', 'Home Services',
-  'Hospitality & Tourism', 'Legal & Consulting Services', 'Nonprofit & Social Services',
-  'Pet Services & Products', 'Real Estate Services',
-];
 
 const TONES = ['Signature', 'Friendly', 'Storytelling', 'Professional', 'Driven'];
 
-const STARTER_IMAGES: DemoImage[] = [
-  { thumbUrl: 'https://images.unsplash.com/photo-1558769673-de478227d1f5?auto=format&fit=crop&w=500&q=80', regularUrl: 'https://images.unsplash.com/photo-1558769673-de478227d1f5?auto=format&fit=crop&w=1200&q=85', alt: 'A colorful local business scene' },
-  { thumbUrl: 'https://images.unsplash.com/photo-1577594955964-d50df414b8ff?auto=format&fit=crop&w=500&q=80', regularUrl: 'https://images.unsplash.com/photo-1577594955964-d50df414b8ff?auto=format&fit=crop&w=1200&q=85', alt: 'Everyday objects arranged for a social post' },
-  { thumbUrl: 'https://images.unsplash.com/photo-1561651940-e0cc452dab1e?auto=format&fit=crop&w=500&q=80', regularUrl: 'https://images.unsplash.com/photo-1561651940-e0cc452dab1e?auto=format&fit=crop&w=1200&q=85', alt: 'Creative small business desk' },
-  { thumbUrl: 'https://images.unsplash.com/photo-1677000239996-82b2c12774cb?auto=format&fit=crop&w=500&q=80', regularUrl: 'https://images.unsplash.com/photo-1677000239996-82b2c12774cb?auto=format&fit=crop&w=1200&q=85', alt: 'Lifestyle items for a business post' },
-];
+const STARTER_IMAGES: DemoImage[] = GENERIC_IMAGES;
 
 export default function DemoTool() {
   const [industry, setIndustry] = useState('Food & Beverage');
@@ -51,8 +37,9 @@ export default function DemoTool() {
       });
       if (!response.ok) throw new Error('We could not refresh the photos just now.');
       const data = await response.json() as { images?: DemoImage[] };
-      if (data.images?.length) {
-        const nextImages = data.images.slice(0, 4);
+      const usable = data.images?.filter((image) => isUsableImageUrl(image.thumbUrl) && isUsableImageUrl(image.regularUrl)) ?? [];
+      if (usable.length) {
+        const nextImages = usable.slice(0, 4);
         setImages(nextImages);
         setImageUrl(nextImages[0].regularUrl);
         setPreviewUrl(nextImages[0].thumbUrl);
@@ -91,7 +78,10 @@ export default function DemoTool() {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ industry, tone, message, imageUrl }),
       });
-      if (!response.ok) throw new Error('We could not make your post just now. Please try again.');
+      if (!response.ok) {
+        const data = await response.json().catch(() => null) as { message?: unknown } | null;
+        throw new Error(response.status === 400 && typeof data?.message === 'string' ? data.message : 'We could not make your post just now. Please try again.');
+      }
       setResult(await response.json() as GeneratedPost);
     } catch (err) { setError(err instanceof Error ? err.message : 'Please try again.'); }
     finally { setIsGenerating(false); }

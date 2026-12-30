@@ -1,12 +1,5 @@
 import { NextResponse } from 'next/server';
-
-const FALLBACK_IMAGES = [
-  'photo-1558769673-de478227d1f5', 'photo-1577594955964-d50df414b8ff',
-  'photo-1561651940-e0cc452dab1e', 'photo-1677000239996-82b2c12774cb',
-].map((id) => ({
-  thumbUrl: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=500&q=80`,
-  regularUrl: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=85`,
-}));
+import { GENERIC_IMAGES, INDUSTRY_IMAGES, pickDemoImages } from '../../../demo-images';
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null) as { industry?: unknown } | null;
@@ -14,7 +7,7 @@ export async function POST(request: Request) {
   if (!industry) return NextResponse.json({ message: 'Choose an industry.' }, { status: 400 });
 
   const webhook = process.env.MAKE_IMAGE_SEARCH_WEBHOOK_URL;
-  if (!webhook) return NextResponse.json({ images: FALLBACK_IMAGES });
+  if (!webhook) return NextResponse.json({ images: pickDemoImages(industry, []) });
 
   try {
     const upstream = await fetch(webhook, {
@@ -22,11 +15,16 @@ export async function POST(request: Request) {
       body: JSON.stringify({ industry }), signal: AbortSignal.timeout(12_000),
     });
     if (!upstream.ok) throw new Error(`Make image workflow returned ${upstream.status}`);
-    const data = await upstream.json() as { images?: Array<{ thumbUrl?: unknown; regularUrl?: unknown }> };
-    const images = data.images?.filter((image) => typeof image.thumbUrl === 'string' && typeof image.regularUrl === 'string').slice(0, 4);
-    return NextResponse.json({ images: images?.length ? images : FALLBACK_IMAGES });
+    const data = await upstream.json() as { images?: unknown };
+    // The search can return empty slots ("" URLs); pickDemoImages drops them
+    // and fills the gaps with curated photos for the industry.
+    const images = pickDemoImages(industry, data.images);
+    const curated = new Set([...(INDUSTRY_IMAGES[industry] ?? []), ...GENERIC_IMAGES].map((image) => image.regularUrl));
+    const filled = images.filter((image) => curated.has(image.regularUrl)).length;
+    if (filled > 0) console.warn(JSON.stringify({ event: 'demo.image_search_topped_up', industry, filled }));
+    return NextResponse.json({ images });
   } catch (error) {
     console.error(JSON.stringify({ event: 'demo.image_search_failed', message: error instanceof Error ? error.message : 'Unknown error' }));
-    return NextResponse.json({ images: FALLBACK_IMAGES });
+    return NextResponse.json({ images: pickDemoImages(industry, []) });
   }
 }

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isUsableImageUrl } from '../../../demo-images';
 
 type GenerateBody = { industry?: unknown; tone?: unknown; message?: unknown; imageUrl?: unknown };
 
@@ -8,7 +9,8 @@ export async function POST(request: Request) {
   const tone = typeof body?.tone === 'string' ? body.tone.trim().slice(0, 50) : '';
   const message = typeof body?.message === 'string' ? body.message.trim().slice(0, 300) : '';
   const imageUrl = typeof body?.imageUrl === 'string' ? body.imageUrl.trim().slice(0, 2_000) : '';
-  if (!industry || !tone || !message || !imageUrl) return NextResponse.json({ message: 'Complete each field and choose a photo.' }, { status: 400 });
+  if (!industry || !tone || !message) return NextResponse.json({ message: 'Complete each field and choose a photo.' }, { status: 400 });
+  if (!isUsableImageUrl(imageUrl)) return NextResponse.json({ message: 'Choose a photo, or add your own, before making your post.' }, { status: 400 });
 
   const webhook = process.env.MAKE_CAPTION_WEBHOOK_URL;
   if (!webhook) {
