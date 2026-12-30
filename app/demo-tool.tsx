@@ -15,7 +15,7 @@ export default function DemoTool() {
   const [industry, setIndustry] = useState(STARTER_INDUSTRY);
   const latestIndustry = useRef(STARTER_INDUSTRY);
   const [tone, setTone] = useState('Friendly');
-  const [message, setMessage] = useState('We have new openings this week. Book early to get your spot.');
+  const [message, setMessage] = useState('Fresh cinnamon rolls available Saturday morning');
   const [images, setImages] = useState(STARTER_IMAGES);
   const [imageUrl, setImageUrl] = useState(STARTER_IMAGES[0].regularUrl);
   const [previewUrl, setPreviewUrl] = useState(STARTER_IMAGES[0].thumbUrl);
